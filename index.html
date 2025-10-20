@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+  background: #ffeef6;
+}
+
+/* 🎀 pastel wall + table (hello kitty style) */
+.background {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(to top, #fff4f9 70%, #ffc6d9 30%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* kawaii pixel text */
+.birthday-text {
+  position: absolute;
+  top: 40px;
+  font-size: 3em;
+  color: #ff6fae;
+  text-shadow: 3px 3px 0 #000;
+  font-family: 'Pixelify Sans', cursive;
+}
+
+/* balloon stickers in bg */
+.balloon {
+  position: absolute;
+  width: 80px;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.9;
+  z-index: 1;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+}
+
+/* kawaii jar */
+.jar {
+  width: 220px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 2;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.2));
+}
+.jar:hover { transform: scale(1.05); }
+
+/* floating note */
+.note {
+  position: absolute;
+  bottom: 250px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 10px;
+  padding: 20px 35px;
+  display: none;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #ff69b4;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  transform: scale(0);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.note.show { display:block; transform:scale(1); opacity:1; }
+
+/* confetti canvas */
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* kawaii gift box */
+.gift-box {
+  display:none;
+  position:absolute;
+  bottom:100px;
+  text-align:center;
+  z-index:3;
+}
+.gift {
+  width:130px;
+  cursor:pointer;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+}
+.link {
+  margin-top: 12px;
+}
+.link a {
+  color: #a855f7;
+  text-decoration: none;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+/* tiny stars sparkle */
+.star {
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#fff;
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation: twinkle 1.5s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+  <div class="background">
+    <h1 class="birthday-text">🎀 HAPPY BIRTHDAY 🎀</h1>
+
+    <!-- balloons -->
+    <img src="https://pngimg.com/uploads/balloon/balloon_PNG4969.png" class="balloon" style="left:10%;animation-delay:0s;">
+    <img src="https://pngimg.com/uploads/balloon/balloon_PNG4969.png" class="balloon" style="left:80%;animation-delay:2s;">
+    <img src="https://pngimg.com/uploads/balloon/balloon_PNG4975.png" class="balloon" style="left:50%;animation-delay:1s;">
+
+    <!-- jar -->
+    <img src="https://pngimg.com/uploads/jar/jar_PNG18.png" alt="jar" class="jar" id="jar"/>
+
+    <!-- note -->
+    <div class="note" id="note"></div>
+
+    <!-- confetti -->
+    <canvas id="confetti"></canvas>
+
+    <!-- gift -->
+    <div class="gift-box" id="gift-box">
+      <img src="https://pngimg.com/uploads/gift/gift_PNG106.png" alt="Gift Box" class="gift" />
+      <div class="link" id="gift-link">
+        <a href="https://najibachowdhory-gif.github.io/p/" target="_blank">🎁 Open Gift 🎁</a>
+      </div>
+    </div>
+
+    <!-- stars -->
+    <div class="star" style="top:20%;left:25%;animation-delay:0s;"></div>
+    <div class="star" style="top:15%;left:70%;animation-delay:0.8s;"></div>
+    <div class="star" style="top:40%;left:80%;animation-delay:1.2s;"></div>
+  </div>
+
+<script>
+const jar = document.getElementById("jar");
+const note = document.getElementById("note");
+const confettiCanvas = document.getElementById("confetti");
+const giftBox = document.getElementById("gift-box");
+const ctx = confettiCanvas.getContext("2d");
+
+confettiCanvas.width = window.innerWidth;
+confettiCanvas.height = window.innerHeight;
+
+const messages = [
+  "You are amazing 💖",
+  "I'm so proud of you 💕",
+  "You are the best 🌸",
+  "You are enough for me 💌",
+  "Happiest Birthday My Dear 🎂"
+];
+
+let index = 0;
+let confetti = [];
+
+jar.addEventListener("click", () => {
+  if (index < messages.length) {
+    showNote(messages[index]);
+    index++;
+  } else {
+    showConfetti();
+  }
+});
+
+function showNote(text) {
+  note.textContent = text;
+  note.classList.add("show");
+  setTimeout(() => { note.classList.remove("show"); }, 2500);
+}
+
+function showConfetti() {
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * confettiCanvas.width,
+      y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+      r: Math.random() * 6 + 2,
+      d: Math.random() * 10 + 10,
+      color: `hsl(${Math.random() * 360}, 100%, 75%)`,
+      tilt: Math.random() * 10 - 10
+    });
+  }
+  animateConfetti();
+  showGiftBox();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  confetti.forEach((c) => {
+    ctx.beginPath();
+    ctx.fillStyle = c.color;
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
+    ctx.fill();
+  });
+  updateConfetti();
+  requestAnimationFrame(animateConfetti);
+}
+
+function updateConfetti() {
+  confetti.forEach((c) => {
+    c.y += c.d / 10;
+    if (c.y > confettiCanvas.height) {
+      c.y = -10;
+      c.x = Math.random() * confettiCanvas.width;
+    }
+  });
+}
+
+function showGiftBox() {
+  giftBox.style.display = "block";
+}
+</script>
+</body>
+</html>
